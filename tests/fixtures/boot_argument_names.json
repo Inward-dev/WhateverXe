@@ -134,6 +134,7 @@
   "-wex-tc-bootstrap": [
     "-tgltc-bootstrap"
   ],
+  "-wex-ws-gva": [],
   "-wexoff": [
     "-wxeoff"
   ],

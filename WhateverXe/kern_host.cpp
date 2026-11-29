@@ -8,6 +8,7 @@
 #include "kern_xelp_device.hpp"
 #include "kern_xe_data_access.hpp"
 #include "kern_backlight_profile.hpp"
+#include "kern_xe_ws_yuv.hpp"
 #include <Headers/kern_api.hpp>
 #include <Headers/kern_iokit.hpp>
 #include <IOKit/pci/IOPCIDevice.h>
@@ -48,6 +49,8 @@ void XeHost::init() {
  lilu.onKextLoadForce(&surface);
  xe.init();
  XeDataAccess::init();
+ // Intel Xe YUV layers take the Metal YCbCr detach path in WindowServer (#129).
+ XeWSYuv::init();
 }
 void XeHost::captureFirmware() {
  auto info=DeviceInfo::create();if(!info)return;
